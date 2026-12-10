@@ -38,12 +38,11 @@ export function Footer() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:justify-between">
         <div className="flex flex-col gap-1">
           <Logo />
-          {/* CRECI e CNPJ são dados de exemplo do Design System (sistema-montado.pdf) — substituir pelos dados reais da empresa antes de qualquer deploy de produção. */}
           <p className="text-text-secondary text-sm">
-            CRECI 00000-J · São Paulo, SP
+            CRECI 3478-J · Salvador, BA
           </p>
           <p className="text-text-secondary text-sm">
-            CNPJ 00.000.000/0001-00
+            CNPJ 49.840.197/0001-66
           </p>
         </div>
 
