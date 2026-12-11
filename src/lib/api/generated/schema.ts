@@ -1023,6 +1023,222 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/pessoas/{pessoa_id}/link-atualizacao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Link State
+         * @description Staff-only: the person's latest link, without its token or URL.
+         */
+        get: operations["read_link_state_admin_pessoas__pessoa_id__link_atualizacao_get"];
+        put?: never;
+        /**
+         * Create Link
+         * @description Staff-only: generates the person's self-update link and makes every earlier
+         *     one unusable. The URL (and the token in it) is returned only here, once, with a
+         *     ready-made message and WhatsApp/e-mail links to send it from staff's own phone
+         *     or e-mail app.
+         */
+        post: operations["create_link_admin_pessoas__pessoa_id__link_atualizacao_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/pessoas/{pessoa_id}/link-atualizacao/revogar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Revoke
+         * @description Staff-only: makes the person's usable link unusable at once (and its sessions).
+         */
+        post: operations["revoke_admin_pessoas__pessoa_id__link_atualizacao_revogar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/propostas-atualizacao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List All Proposals
+         * @description Staff-only: update proposals, newest first, paged, with the total.
+         */
+        get: operations["list_all_proposals_admin_propostas_atualizacao_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/propostas-atualizacao/{proposta_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Proposal
+         * @description Staff-only: each proposed field with its current value on record (read now)
+         *     and its proposed value. Once decided, only the field names and the decision.
+         */
+        get: operations["read_proposal_admin_propostas_atualizacao__proposta_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/propostas-atualizacao/{proposta_id}/aprovar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve
+         * @description Staff-only: applies the chosen fields (all when `campos` is omitted) with the
+         *     same validation as a staff edit, notes it on the person, and completes the link.
+         */
+        post: operations["approve_admin_propostas_atualizacao__proposta_id__aprovar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/propostas-atualizacao/{proposta_id}/recusar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject
+         * @description Staff-only: applies nothing, notes the rejection (and the reason) on the
+         *     person, and completes the link.
+         */
+        post: operations["reject_admin_propostas_atualizacao__proposta_id__recusar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/atualizacao-cadastral/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Public Check Link
+         * @description Public: whether a link is usable. Only the first name, the identity
+         *     confirmation methods and the expiry; the same 404 whatever makes it unusable.
+         */
+        post: operations["public_check_link_atualizacao_cadastral_link_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/atualizacao-cadastral/verificar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Public Verify
+         * @description Public: confirms the identity with the birth date or the CPF's first 3 digits
+         *     and returns a short-lived session. Each failure is counted; the link is blocked
+         *     at the limit.
+         */
+        post: operations["public_verify_atualizacao_cadastral_verificar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/atualizacao-cadastral/dados": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Public Read Data
+         * @description Public, with the session: the self-editable fields, the name and the masked
+         *     CPF. Nothing else from the record.
+         */
+        get: operations["public_read_data_atualizacao_cadastral_dados_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/atualizacao-cadastral/proposta": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Public Submit
+         * @description Public, with the session: submits the self-editable fields. 201 `pendente`
+         *     when some differ from the record (a proposal for staff to review; the record is
+         *     not changed); 200 `confirmado` when none differ (the link is completed).
+         */
+        post: operations["public_submit_atualizacao_cadastral_proposta_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1159,6 +1375,14 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /** AprovarIn */
+        AprovarIn: {
+            /**
+             * Campos
+             * @description The fields to apply; all the proposal's fields when omitted.
+             */
+            campos?: string[] | null;
         };
         /**
          * Aviso
@@ -1505,6 +1729,12 @@ export interface components {
          * @enum {string}
          */
         EstadoCivil: "solteiro" | "casado" | "uniao_estavel" | "separado" | "divorciado" | "viuvo";
+        /**
+         * EstadoLink
+         * @description A link's state, derived from its columns and the clock (Decision 2).
+         * @enum {string}
+         */
+        EstadoLink: "ativo" | "expirado" | "revogado" | "bloqueado" | "concluido";
         /** ExchangeCodeRequest */
         ExchangeCodeRequest: {
             /** Code */
@@ -2035,6 +2265,77 @@ export interface components {
          */
         LeadTipo: "simulacao_financiamento" | "contato_imovel" | "proposta_condominio" | "anunciar_imovel" | "outro";
         /**
+         * LinkEstado
+         * @description A person's current link, without its token or URL.
+         */
+        LinkEstado: {
+            /** Id */
+            id: number;
+            estado: components["schemas"]["EstadoLink"];
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Expira Em
+             * Format: date-time
+             */
+            expira_em: string;
+            /** Tentativas Falhas */
+            tentativas_falhas: number;
+            /** Proposta Pendente */
+            proposta_pendente: boolean;
+        };
+        /**
+         * LinkGerado
+         * @description Returned once, when a link is generated: the token inside `url` cannot be
+         *     shown again.
+         */
+        LinkGerado: {
+            /** Id */
+            id: number;
+            /** Url */
+            url: string;
+            /**
+             * Expira Em
+             * Format: date-time
+             */
+            expira_em: string;
+            /**
+             * Mensagem
+             * @description Ready-made message in Portuguese, with the URL.
+             */
+            mensagem: string;
+            /**
+             * Whatsapp Url
+             * @description Opens WhatsApp to the person's mobile with the message; null without one.
+             */
+            whatsapp_url: string | null;
+            /**
+             * Mailto Url
+             * @description Opens the e-mail app to the person's e-mail; null without one.
+             */
+            mailto_url: string | null;
+        };
+        /** LinkStatus */
+        LinkStatus: {
+            /** Primeiro Nome */
+            primeiro_nome: string;
+            /** Metodos */
+            metodos: components["schemas"]["MetodoVerificacao"][];
+            /**
+             * Expira Em
+             * Format: date-time
+             */
+            expira_em: string;
+        };
+        /** LinkTokenIn */
+        LinkTokenIn: {
+            /** Token */
+            token: string;
+        };
+        /**
          * ListingAction
          * @description An action staff can apply to a listing. Which status each status action is
          *     valid from, and where it leads, is `TRANSITIONS` in `service.py`; the two that
@@ -2047,6 +2348,11 @@ export interface components {
             /** Refresh Token */
             refresh_token: string;
         };
+        /**
+         * MetodoVerificacao
+         * @enum {string}
+         */
+        MetodoVerificacao: "data_nascimento" | "cpf_prefixo";
         /** MinhaVisitaRead */
         MinhaVisitaRead: {
             /** Id */
@@ -2360,6 +2666,95 @@ export interface components {
          * @enum {string}
          */
         PropertyType: "apartamento" | "casa" | "cobertura" | "studio" | "kitnet" | "terreno" | "comercial" | "outro";
+        /** PropostaAlteracao */
+        PropostaAlteracao: {
+            /** Campo */
+            campo: string;
+            /**
+             * Atual
+             * @description The value on record now.
+             */
+            atual: unknown;
+            /** Proposto */
+            proposto: unknown;
+        };
+        /**
+         * PropostaDetail
+         * @description `alteracoes` is empty once the proposal is decided: the proposed values are
+         *     cleared then (Decision 10).
+         */
+        PropostaDetail: {
+            /** Id */
+            id: number;
+            /** Pessoa Id */
+            pessoa_id: number;
+            /** Pessoa Nome */
+            pessoa_nome: string;
+            status: components["schemas"]["StatusProposta"];
+            /** Campos */
+            campos: string[];
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /** Decidido Em */
+            decidido_em: string | null;
+            /** Link Id */
+            link_id: number;
+            /** Alteracoes */
+            alteracoes: components["schemas"]["PropostaAlteracao"][];
+            /** Decidido Por Id */
+            decidido_por_id: number | null;
+            /** Campos Aplicados */
+            campos_aplicados: string[] | null;
+            /** Motivo */
+            motivo: string | null;
+        };
+        /** PropostaEnviada */
+        PropostaEnviada: {
+            status: components["schemas"]["ResultadoEnvio"];
+            /**
+             * Campos
+             * @description The fields that differ from the record.
+             */
+            campos: string[];
+        };
+        /** PropostaListResults */
+        PropostaListResults: {
+            /** Items */
+            items: components["schemas"]["PropostaResumo"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /** PropostaResumo */
+        PropostaResumo: {
+            /** Id */
+            id: number;
+            /** Pessoa Id */
+            pessoa_id: number;
+            /** Pessoa Nome */
+            pessoa_nome: string;
+            status: components["schemas"]["StatusProposta"];
+            /** Campos */
+            campos: string[];
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /** Decidido Em */
+            decidido_em: string | null;
+        };
+        /** RecusarIn */
+        RecusarIn: {
+            /** Motivo */
+            motivo?: string | null;
+        };
         /**
          * RedesSociais
          * @description A broker's social links (design.md Decision 2): a small, fixed,
@@ -2378,6 +2773,109 @@ export interface components {
             refresh_token: string;
         };
         /**
+         * ResultadoEnvio
+         * @enum {string}
+         */
+        ResultadoEnvio: "pendente" | "confirmado";
+        /**
+         * SelfUpdateDados
+         * @description What the person sees: the self-editable fields, plus the name and the masked
+         *     CPF read-only. Nothing else from the record.
+         */
+        SelfUpdateDados: {
+            /** Nome */
+            nome: string;
+            /** Cpf Mascarado */
+            cpf_mascarado: string | null;
+            /** Email */
+            email: string | null;
+            /** Celular */
+            celular: string | null;
+            /** Cep */
+            cep: string | null;
+            /** Logradouro */
+            logradouro: string | null;
+            /** Numero */
+            numero: string | null;
+            /** Complemento */
+            complemento: string | null;
+            /** Bairro */
+            bairro: string | null;
+            /** Cidade */
+            cidade: string | null;
+            /** Estado */
+            estado: string | null;
+            /** Data Nascimento */
+            data_nascimento: string | null;
+            /** Profissao */
+            profissao: string | null;
+            /** Rg */
+            rg: string | null;
+            estado_civil: components["schemas"]["EstadoCivil"] | null;
+            escolaridade: components["schemas"]["Escolaridade"] | null;
+            /** Renda */
+            renda: string | null;
+            /** Nacionalidade */
+            nacionalidade: string | null;
+            /** Naturalidade */
+            naturalidade: string | null;
+            conjuge: components["schemas"]["ConjugeRead"] | null;
+        };
+        /**
+         * SelfUpdateIn
+         * @description A submission (Decision 8), read through `model_fields_set` like a staff edit:
+         *     a field not sent is unchanged, a field sent as `null` (or empty) proposes
+         *     clearing it. Any other field, `nome` or `cpf` included, is rejected.
+         */
+        SelfUpdateIn: {
+            /** Email */
+            email?: string | null;
+            /** Celular */
+            celular?: string | null;
+            /** Cep */
+            cep?: string | null;
+            /** Logradouro */
+            logradouro?: string | null;
+            /** Numero */
+            numero?: string | null;
+            /** Complemento */
+            complemento?: string | null;
+            /** Bairro */
+            bairro?: string | null;
+            /** Cidade */
+            cidade?: string | null;
+            /** Estado */
+            estado?: string | null;
+            /** Data Nascimento */
+            data_nascimento?: string | null;
+            /** Profissao */
+            profissao?: string | null;
+            /** Rg */
+            rg?: string | null;
+            estado_civil?: components["schemas"]["EstadoCivil"] | null;
+            escolaridade?: components["schemas"]["Escolaridade"] | null;
+            /** Renda */
+            renda?: number | string | null;
+            /** Nacionalidade */
+            nacionalidade?: string | null;
+            /** Naturalidade */
+            naturalidade?: string | null;
+            conjuge?: components["schemas"]["ConjugeIn"] | null;
+        };
+        /** Sessao */
+        Sessao: {
+            /**
+             * Sessao
+             * @description Send as `Authorization: Bearer <sessao>`.
+             */
+            sessao: string;
+            /**
+             * Expira Em
+             * Format: date-time
+             */
+            expira_em: string;
+        };
+        /**
          * SindicoAssign
          * @description Payload for assigning/reassigning a condominium's syndic.
          */
@@ -2391,6 +2889,16 @@ export interface components {
          * @enum {string}
          */
         StatusFiltro: "ativo" | "inativo" | "todos";
+        /**
+         * StatusProposta
+         * @enum {string}
+         */
+        StatusProposta: "pendente" | "aprovada" | "recusada";
+        /**
+         * StatusPropostaFiltro
+         * @enum {string}
+         */
+        StatusPropostaFiltro: "pendente" | "aprovada" | "recusada" | "todas";
         /** TokenPair */
         TokenPair: {
             /** Access Token */
@@ -2468,6 +2976,21 @@ export interface components {
             name: string | null;
             /** Is Staff */
             is_staff: boolean;
+        };
+        /**
+         * VerificarIn
+         * @description Exactly one of the two answers.
+         */
+        VerificarIn: {
+            /** Token */
+            token: string;
+            /** Data Nascimento */
+            data_nascimento?: string | null;
+            /**
+             * Cpf Prefixo
+             * @description The first 3 digits of the CPF.
+             */
+            cpf_prefixo?: string | null;
         };
         /**
          * VisitaBookingCreate
@@ -6819,6 +7342,836 @@ export interface operations {
             };
             /** @description Resource not found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_link_state_admin_pessoas__pessoa_id__link_atualizacao_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pessoa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkEstado"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unknown person, or no (usable) link */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_link_admin_pessoas__pessoa_id__link_atualizacao_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pessoa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkGerado"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The person is inactive, or has nothing to confirm the identity with */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    revoke_admin_pessoas__pessoa_id__link_atualizacao_revogar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pessoa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkEstado"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unknown person, or no (usable) link */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_all_proposals_admin_propostas_atualizacao_get: {
+        parameters: {
+            query?: {
+                /** @description `pendente` (default), `aprovada`, `recusada` or `todas`. */
+                status?: components["schemas"]["StatusPropostaFiltro"];
+                /** @description Only this person's proposals. */
+                pessoa_id?: number | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PropostaListResults"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_proposal_admin_propostas_atualizacao__proposta_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposta_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PropostaDetail"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    approve_admin_propostas_atualizacao__proposta_id__aprovar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposta_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AprovarIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PropostaDetail"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The proposal was already decided */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description A chosen field is not in the proposal, or a proposed value is no longer valid */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reject_admin_propostas_atualizacao__proposta_id__recusar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposta_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RecusarIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PropostaDetail"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The proposal was already decided */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    public_check_link_atualizacao_cadastral_link_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkTokenIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkStatus"];
+                };
+            };
+            /** @description The link is unknown, expired, revoked, blocked or completed (never which) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    public_verify_atualizacao_cadastral_verificar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerificarIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sessao"];
+                };
+            };
+            /** @description The answer does not match; `details` carries the attempts left */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The link is unknown, expired, revoked, blocked or completed (never which) */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    public_read_data_atualizacao_cadastral_dados_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SelfUpdateDados"];
+                };
+            };
+            /** @description No session, or one that is invalid, expired or of a link no longer usable */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    public_submit_atualizacao_cadastral_proposta_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SelfUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Confirmed without changes */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PropostaEnviada"];
+                };
+            };
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PropostaEnviada"];
+                };
+            };
+            /** @description No session, or one that is invalid, expired or of a link no longer usable */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

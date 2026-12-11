@@ -4,7 +4,7 @@ const GENERICA_CADASTRO =
   "Não foi possível salvar a pessoa agora. Tente novamente em instantes.";
 
 /** Rótulo pt-BR de cada campo do formulário, pela chave enviada à API. */
-const ROTULO_CAMPO: Record<string, string> = {
+export const ROTULO_CAMPO: Record<string, string> = {
   nome: "Nome",
   perfis: "Perfis",
   referencia: "Referência",
@@ -36,13 +36,13 @@ const ROTULO_CAMPO: Record<string, string> = {
  * `body.conjuge.cpf` → `conjuge.cpf`; `body.cpf` → `cpf`. É a chave usada pelo
  * formulário para marcar o campo com erro.
  */
-function campoDoDetalhe(field: string | undefined): string | undefined {
+export function campoDoDetalhe(field: string | undefined): string | undefined {
   if (!field) return undefined;
   const partes = field.split(".").filter((parte) => parte !== "body");
   return partes.length > 0 ? partes.join(".") : undefined;
 }
 
-function rotuloDoCampo(campo: string): string | undefined {
+export function rotuloDoCampo(campo: string): string | undefined {
   if (campo.startsWith("conjuge.")) {
     const rotulo = ROTULO_CAMPO[campo.slice("conjuge.".length)];
     return rotulo ? `${rotulo} do cônjuge` : undefined;

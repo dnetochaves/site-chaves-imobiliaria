@@ -1,18 +1,15 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  Bloco,
+  CampoSelect,
+  CampoTexto,
+  type CampoTextoExtras,
+} from "@/components/pessoa/campos";
 import type { components } from "@/lib/api/generated/schema";
 import { useCorretores } from "@/lib/api/hooks/use-corretores";
 import {
@@ -43,8 +40,6 @@ import {
 
 type PessoaDetail = components["schemas"]["PessoaDetail"];
 type ConjugeIn = components["schemas"]["ConjugeIn"];
-
-const NAO_INFORMADO = "nao-informado";
 
 /** Campos simples da ficha, todos como texto no estado do formulário. */
 const CAMPOS = [
@@ -605,108 +600,5 @@ export function PessoaFormulario({
         )}
       </div>
     </form>
-  );
-}
-
-type CampoTextoExtras = Omit<
-  React.ComponentProps<typeof Input>,
-  "id" | "value" | "onChange"
->;
-
-function Bloco({ titulo, children }: { titulo: string; children: ReactNode }) {
-  return (
-    <fieldset className="border-border-default flex min-w-0 flex-col gap-3 rounded-xl border p-4">
-      <legend className="text-text-primary px-1 text-base font-semibold">
-        {titulo}
-      </legend>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{children}</div>
-    </fieldset>
-  );
-}
-
-function CampoTexto({
-  id,
-  label,
-  value,
-  invalido,
-  onChange,
-  className,
-  ...props
-}: {
-  id: string;
-  label: string;
-  value: string;
-  /** Mensagem de erro do campo, se houver. */
-  invalido?: string;
-  onChange: (valor: string) => void;
-} & CampoTextoExtras) {
-  return (
-    <div className={`flex min-w-0 flex-col gap-1.5 ${className ?? ""}`}>
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        value={value}
-        aria-invalid={invalido ? true : undefined}
-        aria-describedby={invalido ? `${id}-erro` : undefined}
-        onChange={(e) => onChange(e.target.value)}
-        {...props}
-      />
-      {invalido && (
-        <p id={`${id}-erro`} className="text-feedback-error text-xs">
-          {invalido}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function CampoSelect({
-  id,
-  label,
-  value,
-  vazio,
-  opcoes,
-  invalido,
-  onChange,
-}: {
-  id: string;
-  label: string;
-  value: string;
-  vazio: string;
-  opcoes: { value: string; label: string }[];
-  /** Mensagem de erro do campo, se houver. */
-  invalido?: string;
-  onChange: (valor: string) => void;
-}) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <Label htmlFor={id}>{label}</Label>
-      <Select
-        value={value || NAO_INFORMADO}
-        onValueChange={(valor) => onChange(valor === NAO_INFORMADO ? "" : valor)}
-      >
-        <SelectTrigger
-          id={id}
-          className="w-full"
-          aria-invalid={invalido ? true : undefined}
-          aria-describedby={invalido ? `${id}-erro` : undefined}
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value={NAO_INFORMADO}>{vazio}</SelectItem>
-          {opcoes.map((opcao) => (
-            <SelectItem key={opcao.value} value={opcao.value}>
-              {opcao.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      {invalido && (
-        <p id={`${id}-erro`} className="text-feedback-error text-xs">
-          {invalido}
-        </p>
-      )}
-    </div>
   );
 }

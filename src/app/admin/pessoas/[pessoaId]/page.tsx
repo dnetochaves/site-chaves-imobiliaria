@@ -18,6 +18,7 @@ import { formatPerfil, formatPessoaAtivo } from "@/lib/pessoa-labels";
 import { formatDataHoraSalvador } from "@/lib/visita-labels";
 import { PessoaFormulario } from "@/app/admin/pessoas/_components/PessoaFormulario";
 import { PessoaAnotacoes } from "@/app/admin/pessoas/_components/PessoaAnotacoes";
+import { LinkAtualizacao } from "@/app/admin/pessoas/_components/LinkAtualizacao";
 
 export default function AdminPessoaPage() {
   const params = useParams<{ pessoaId: string }>();
@@ -120,6 +121,8 @@ export default function AdminPessoaPage() {
           </p>
         )}
       </section>
+
+      <LinkAtualizacao pessoaId={pessoa.id} />
 
       <section className="flex flex-col gap-3">
         <h3 className="text-text-primary text-base font-semibold">
