@@ -8,7 +8,7 @@ Garante que o site inteiro, inclusive o painel administrativo, seja utilizável 
 
 
 ### Requirement: Todas as páginas funcionam em telas estreitas
-Todas as páginas do site SHALL ser utilizáveis em telas com largura de 375px e de 320px, sem rolagem horizontal da página e sem conteúdo cortado nas bordas. Isso SHALL valer para: a Home (`/`), `/alugar`, `/comprar`, `/busca`, a página de um imóvel (`/imoveis/{id}`), a página pública de um corretor (`/corretores/{slug}`), `/anunciar`, `/favoritos`, `/minhas-visitas`, `/ajuda`, `/sobre`, `/garantia`, `/trabalhe-conosco`, o painel administrativo (`/admin`, `/admin/imoveis/{id}`, `/admin/leads`, `/admin/visitas`, `/admin/corretores`, `/admin/imoveis/importar`) e a página de "página não encontrada". Conteúdo mais largo que a tela SHALL quebrar linha ou se reorganizar, e só pode rolar horizontalmente dentro de um elemento próprio (como um mapa), nunca a página inteira.
+Todas as páginas do site SHALL ser utilizáveis em telas com largura de 375px e de 320px, sem rolagem horizontal da página e sem conteúdo cortado nas bordas. Isso SHALL valer para: a Home (`/`), `/alugar`, `/comprar`, `/busca`, a página de um imóvel (`/imoveis/{id}`), a página pública de um corretor (`/corretores/{slug}`), `/anunciar`, `/favoritos`, `/minhas-visitas`, `/ajuda`, `/sobre`, `/garantia`, `/trabalhe-conosco`, o painel administrativo (`/admin`, `/admin/imoveis/{id}`, `/admin/leads`, `/admin/visitas`, `/admin/corretores`, `/admin/imoveis/importar`, `/admin/pessoas`, `/admin/pessoas/nova`, `/admin/pessoas/{id}`) e a página de "página não encontrada". Conteúdo mais largo que a tela SHALL quebrar linha ou se reorganizar, e só pode rolar horizontalmente dentro de um elemento próprio (como um mapa), nunca a página inteira.
 
 #### Scenario: Páginas públicas sem rolagem horizontal
 - **WHEN** um usuário abre qualquer página pública listada em tela de 375px ou de 320px
@@ -38,8 +38,12 @@ Todas as páginas do site SHALL ser utilizáveis em telas com largura de 375px e
 - **WHEN** um usuário staff abre a tela de importar imóvel por texto, com a proposta em revisão, em tela de 375px ou de 320px
 - **THEN** a página não tem rolagem horizontal e nenhum campo, aviso ou botão fica cortado na borda
 
+#### Scenario: Cadastro e detalhe de pessoa em tela estreita
+- **WHEN** um usuário staff abre a lista de pessoas, o cadastro ou o detalhe de uma pessoa (com o cônjuge e as anotações) em tela de 375px ou de 320px
+- **THEN** a página não tem rolagem horizontal, os campos do formulário ficam em uma coluna e nenhum campo ou botão fica cortado na borda
+
 ### Requirement: Navegação e ações principais têm área de toque adequada
-Em telas estreitas, os elementos de navegação e as ações principais — links do header e do menu, ação de conta (entrar/sair), links do footer, o link "Ver todos" da Home, as abas de seção do painel administrativo, os botões de horário da seção de agendamento, as ações das visitas em Minhas visitas (abas, cancelar), as ações de concluir e cancelar da lista de visitas do painel administrativo, as ações de desativar/reativar da lista de corretores do painel administrativo, as ações de contato e compartilhar do card público do corretor e as ações de publicação e de verificação (aprovar, pausar, rejeitar, republicar, verificar, remover a verificação) da lista de imóveis do painel administrativo e as ações de interpretar o texto e de cadastrar na importação por texto — SHALL ter área de toque de pelo menos 44px de altura. Em telas largas, o tamanho desses elementos SHALL permanecer como antes.
+Em telas estreitas, os elementos de navegação e as ações principais — links do header e do menu, ação de conta (entrar/sair), links do footer, o link "Ver todos" da Home, as abas de seção do painel administrativo, os botões de horário da seção de agendamento, as ações das visitas em Minhas visitas (abas, cancelar), as ações de concluir e cancelar da lista de visitas do painel administrativo, as ações de desativar/reativar da lista de corretores do painel administrativo, as ações de contato e compartilhar do card público do corretor e as ações de publicação e de verificação (aprovar, pausar, rejeitar, republicar, verificar, remover a verificação) da lista de imóveis do painel administrativo, as ações de interpretar o texto e de cadastrar na importação por texto e as ações da seção de pessoas do painel (nova pessoa, paginação, salvar, desativar/reativar, remover cônjuge, adicionar anotação) — SHALL ter área de toque de pelo menos 44px de altura. Em telas largas, o tamanho desses elementos SHALL permanecer como antes.
 
 #### Scenario: Links do menu com área de toque
 - **WHEN** o menu de navegação está aberto em tela estreita
@@ -55,7 +59,7 @@ Em telas estreitas, os elementos de navegação e as ações principais — link
 
 #### Scenario: Abas do painel com área de toque
 - **WHEN** um usuário staff vê a navegação do painel administrativo em tela estreita
-- **THEN** cada aba de seção (Imóveis, Leads, Visitas, Corretores) tem pelo menos 44px de altura
+- **THEN** cada aba de seção (Imóveis, Leads, Visitas, Corretores, Pessoas) tem pelo menos 44px de altura
 
 #### Scenario: Desktop inalterado
 - **WHEN** um usuário acessa o site em tela larga
@@ -84,3 +88,7 @@ Em telas estreitas, os elementos de navegação e as ações principais — link
 #### Scenario: Ações da importação por texto com área de toque
 - **WHEN** um usuário staff vê a tela de importar imóvel por texto em tela estreita
 - **THEN** os botões de interpretar o texto e de cadastrar o imóvel têm pelo menos 44px de altura
+
+#### Scenario: Ações da seção de pessoas com área de toque
+- **WHEN** um usuário staff vê a lista, o cadastro ou o detalhe de uma pessoa em tela estreita
+- **THEN** os botões "Nova pessoa", de paginação, "Salvar", "Desativar"/"Reativar", "Remover cônjuge" e "Adicionar anotação" têm pelo menos 44px de altura
