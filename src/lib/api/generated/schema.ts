@@ -911,6 +911,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/pessoas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List All Pessoas
+         * @description Staff-only: people ordered by name (then id), paged, with the total.
+         */
+        get: operations["list_all_pessoas_admin_pessoas_get"];
+        put?: never;
+        /**
+         * Create Pessoa
+         * @description Staff-only: registers a person with a name and at least one profile; every
+         *     other field of the form is optional. Active unless `ativo=false` is sent.
+         */
+        post: operations["create_pessoa_admin_pessoas_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/pessoas/{pessoa_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Pessoa
+         * @description Staff-only: every field, the profiles, the spouse and the notes (newest first).
+         */
+        get: operations["get_pessoa_admin_pessoas__pessoa_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit Pessoa
+         * @description Staff-only partial edit: a field not sent is unchanged, a field sent as `null`
+         *     is cleared (`nome` and `perfis` cannot be). `perfis` replaces the set; `conjuge`
+         *     sent as an object replaces the spouse, sent as `null` removes it.
+         */
+        patch: operations["edit_pessoa_admin_pessoas__pessoa_id__patch"];
+        trace?: never;
+    };
+    "/admin/pessoas/{pessoa_id}/desativar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deactivate
+         * @description Staff-only: an active person becomes inactive, keeping all its data.
+         */
+        post: operations["deactivate_admin_pessoas__pessoa_id__desativar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/pessoas/{pessoa_id}/reativar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reactivate
+         * @description Staff-only: an inactive person becomes active again, with the same data.
+         */
+        post: operations["reactivate_admin_pessoas__pessoa_id__reativar_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/pessoas/{pessoa_id}/anotacoes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Anotacao
+         * @description Staff-only: appends a note, with its author and time. Notes are never edited
+         *     or removed.
+         */
+        post: operations["create_anotacao_admin_pessoas__pessoa_id__anotacoes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -952,6 +1064,28 @@ export interface components {
             nome: string;
             /** Icone */
             icone: string | null;
+        };
+        /** AnotacaoCreate */
+        AnotacaoCreate: {
+            /** Texto */
+            texto: string;
+        };
+        /** AnotacaoRead */
+        AnotacaoRead: {
+            /** Id */
+            id: number;
+            /** Texto */
+            texto: string;
+            /**
+             * Autor Id
+             * @description The staff user who wrote it.
+             */
+            autor_id: number | null;
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
         };
         /**
          * ApiKeyCreate
@@ -1140,6 +1274,48 @@ export interface components {
             cidade: string;
         };
         /**
+         * ConjugeIn
+         * @description The spouse block. Sent in an edit, it replaces the whole current spouse.
+         */
+        ConjugeIn: {
+            /** Nome */
+            nome: string;
+            /** Data Nascimento */
+            data_nascimento?: string | null;
+            /**
+             * Cpf
+             * @description With or without punctuation; stored as 11 digits. Not unique.
+             */
+            cpf?: string | null;
+            /** Profissao */
+            profissao?: string | null;
+            escolaridade?: components["schemas"]["Escolaridade"] | null;
+            /** Renda */
+            renda?: number | string | null;
+            /** Celular */
+            celular?: string | null;
+            /** Email */
+            email?: string | null;
+        };
+        /** ConjugeRead */
+        ConjugeRead: {
+            /** Nome */
+            nome: string;
+            /** Data Nascimento */
+            data_nascimento: string | null;
+            /** Cpf */
+            cpf: string | null;
+            /** Profissao */
+            profissao: string | null;
+            escolaridade: components["schemas"]["Escolaridade"] | null;
+            /** Renda */
+            renda: string | null;
+            /** Celular */
+            celular: string | null;
+            /** Email */
+            email: string | null;
+        };
+        /**
          * CorretorCreate
          * @description Payload for registering a broker. `telefone` is required (the
          *     primary commercial contact channel); everything else is optional.
@@ -1319,6 +1495,16 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
         };
+        /**
+         * Escolaridade
+         * @enum {string}
+         */
+        Escolaridade: "fundamental_incompleto" | "fundamental_completo" | "medio_incompleto" | "medio_completo" | "superior_incompleto" | "superior_completo" | "pos_graduacao";
+        /**
+         * EstadoCivil
+         * @enum {string}
+         */
+        EstadoCivil: "solteiro" | "casado" | "uniao_estavel" | "separado" | "divorciado" | "viuvo";
         /** ExchangeCodeRequest */
         ExchangeCodeRequest: {
             /** Code */
@@ -1888,6 +2074,274 @@ export interface components {
             /** Offset */
             offset: number;
         };
+        /**
+         * PerfilPessoa
+         * @description The roles a person can hold, several at once (design.md Decision 1). Stored as
+         *     a plain string: a new value is a change here, not a migration.
+         * @enum {string}
+         */
+        PerfilPessoa: "locatario" | "proprietario" | "fiador" | "comprador";
+        /**
+         * PessoaCreate
+         * @description Registration: a name and at least one profile; everything else optional.
+         */
+        PessoaCreate: {
+            /** Referencia */
+            referencia?: string | null;
+            /**
+             * Codigo Externo
+             * @description The ImobiBrasil code.
+             */
+            codigo_externo?: string | null;
+            /**
+             * Corretor Id
+             * @description The responsible broker; `broker_not_found` if unknown.
+             */
+            corretor_id?: number | null;
+            /** Origem Captacao */
+            origem_captacao?: string | null;
+            /**
+             * Cpf
+             * @description With or without punctuation; stored and returned as 11 digits. Unique among people (`cpf_ja_cadastrado`); `cpf_invalido` if the check digits are wrong.
+             */
+            cpf?: string | null;
+            /** Email */
+            email?: string | null;
+            /**
+             * Celular
+             * @description Stored as digits only.
+             */
+            celular?: string | null;
+            /**
+             * Cep
+             * @description Stored as 8 digits.
+             */
+            cep?: string | null;
+            /** Logradouro */
+            logradouro?: string | null;
+            /** Numero */
+            numero?: string | null;
+            /** Complemento */
+            complemento?: string | null;
+            /** Bairro */
+            bairro?: string | null;
+            /** Cidade */
+            cidade?: string | null;
+            /**
+             * Estado
+             * @description Two letters (UF).
+             */
+            estado?: string | null;
+            /** Data Nascimento */
+            data_nascimento?: string | null;
+            /** Profissao */
+            profissao?: string | null;
+            /** Rg */
+            rg?: string | null;
+            estado_civil?: components["schemas"]["EstadoCivil"] | null;
+            escolaridade?: components["schemas"]["Escolaridade"] | null;
+            /** Renda */
+            renda?: number | string | null;
+            /** Nacionalidade */
+            nacionalidade?: string | null;
+            /** Naturalidade */
+            naturalidade?: string | null;
+            /** Cliente Desde */
+            cliente_desde?: string | null;
+            conjuge?: components["schemas"]["ConjugeIn"] | null;
+            /** Nome */
+            nome: string;
+            /** Perfis */
+            perfis: components["schemas"]["PerfilPessoa"][];
+            /**
+             * Ativo
+             * @default true
+             */
+            ativo: boolean;
+        };
+        /**
+         * PessoaDetail
+         * @description Every field of the person form, with the profiles, the spouse and the notes
+         *     (newest first). Staff-only.
+         */
+        PessoaDetail: {
+            /** Id */
+            id: number;
+            /** Ativo */
+            ativo: boolean;
+            /** Referencia */
+            referencia: string | null;
+            /** Codigo Externo */
+            codigo_externo: string | null;
+            corretor: components["schemas"]["CorretorRef"] | null;
+            /** Origem Captacao */
+            origem_captacao: string | null;
+            /** Nome */
+            nome: string;
+            /** Cpf */
+            cpf: string | null;
+            /** Email */
+            email: string | null;
+            /** Celular */
+            celular: string | null;
+            /** Cep */
+            cep: string | null;
+            /** Logradouro */
+            logradouro: string | null;
+            /** Numero */
+            numero: string | null;
+            /** Complemento */
+            complemento: string | null;
+            /** Bairro */
+            bairro: string | null;
+            /** Cidade */
+            cidade: string | null;
+            /** Estado */
+            estado: string | null;
+            /** Data Nascimento */
+            data_nascimento: string | null;
+            /** Profissao */
+            profissao: string | null;
+            /** Rg */
+            rg: string | null;
+            estado_civil: components["schemas"]["EstadoCivil"] | null;
+            escolaridade: components["schemas"]["Escolaridade"] | null;
+            /** Renda */
+            renda: string | null;
+            /** Nacionalidade */
+            nacionalidade: string | null;
+            /** Naturalidade */
+            naturalidade: string | null;
+            /** Cliente Desde */
+            cliente_desde: string | null;
+            /** Perfis */
+            perfis: components["schemas"]["PerfilPessoa"][];
+            conjuge: components["schemas"]["ConjugeRead"] | null;
+            /** Anotacoes */
+            anotacoes: components["schemas"]["AnotacaoRead"][];
+            /**
+             * Criado Em
+             * Format: date-time
+             */
+            criado_em: string;
+            /**
+             * Atualizado Em
+             * Format: date-time
+             */
+            atualizado_em: string;
+        };
+        /** PessoaListResults */
+        PessoaListResults: {
+            /** Items */
+            items: components["schemas"]["PessoaResumo"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /**
+         * PessoaResumo
+         * @description A person in the staff list (staff-only).
+         */
+        PessoaResumo: {
+            /** Id */
+            id: number;
+            /** Nome */
+            nome: string;
+            /** Cpf */
+            cpf: string | null;
+            /** Celular */
+            celular: string | null;
+            /** Email */
+            email: string | null;
+            /** Perfis */
+            perfis: components["schemas"]["PerfilPessoa"][];
+            /** Ativo */
+            ativo: boolean;
+            corretor: components["schemas"]["CorretorRef"] | null;
+        };
+        /**
+         * PessoaUpdate
+         * @description Partial edit (design.md Decision 3), read through `model_fields_set`: a field
+         *     not sent is untouched, a field sent as `null` (or empty) is cleared. `nome` and
+         *     `perfis` cannot be cleared. `perfis` replaces the set; `conjuge` sent as an
+         *     object replaces the spouse, sent as `null` removes it. The status changes only
+         *     through `desativar`/`reativar`.
+         */
+        PessoaUpdate: {
+            /** Referencia */
+            referencia?: string | null;
+            /**
+             * Codigo Externo
+             * @description The ImobiBrasil code.
+             */
+            codigo_externo?: string | null;
+            /**
+             * Corretor Id
+             * @description The responsible broker; `broker_not_found` if unknown.
+             */
+            corretor_id?: number | null;
+            /** Origem Captacao */
+            origem_captacao?: string | null;
+            /**
+             * Cpf
+             * @description With or without punctuation; stored and returned as 11 digits. Unique among people (`cpf_ja_cadastrado`); `cpf_invalido` if the check digits are wrong.
+             */
+            cpf?: string | null;
+            /** Email */
+            email?: string | null;
+            /**
+             * Celular
+             * @description Stored as digits only.
+             */
+            celular?: string | null;
+            /**
+             * Cep
+             * @description Stored as 8 digits.
+             */
+            cep?: string | null;
+            /** Logradouro */
+            logradouro?: string | null;
+            /** Numero */
+            numero?: string | null;
+            /** Complemento */
+            complemento?: string | null;
+            /** Bairro */
+            bairro?: string | null;
+            /** Cidade */
+            cidade?: string | null;
+            /**
+             * Estado
+             * @description Two letters (UF).
+             */
+            estado?: string | null;
+            /** Data Nascimento */
+            data_nascimento?: string | null;
+            /** Profissao */
+            profissao?: string | null;
+            /** Rg */
+            rg?: string | null;
+            estado_civil?: components["schemas"]["EstadoCivil"] | null;
+            escolaridade?: components["schemas"]["Escolaridade"] | null;
+            /** Renda */
+            renda?: number | string | null;
+            /** Nacionalidade */
+            nacionalidade?: string | null;
+            /** Naturalidade */
+            naturalidade?: string | null;
+            /** Cliente Desde */
+            cliente_desde?: string | null;
+            conjuge?: components["schemas"]["ConjugeIn"] | null;
+            /** Nome */
+            nome?: string | null;
+            /**
+             * Perfis
+             * @description Replaces the whole set.
+             */
+            perfis?: components["schemas"]["PerfilPessoa"][] | null;
+        };
         /** PropertySearchResults */
         PropertySearchResults: {
             /** Items */
@@ -1931,6 +2385,12 @@ export interface components {
             /** Sindico Id */
             sindico_id: number;
         };
+        /**
+         * StatusFiltro
+         * @description The listing's status filter; `ativo` when omitted (design.md Decision 2).
+         * @enum {string}
+         */
+        StatusFiltro: "ativo" | "inativo" | "todos";
         /** TokenPair */
         TokenPair: {
             /** Access Token */
@@ -5754,6 +6214,589 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LeadCorretorRead"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_all_pessoas_admin_pessoas_get: {
+        parameters: {
+            query?: {
+                /** @description Free text: part of the name (case and accents ignored), or of the e-mail; when it has digits, also part of the CPF or the mobile number, with or without punctuation. */
+                q?: string | null;
+                /** @description Only people with it. */
+                perfil?: components["schemas"]["PerfilPessoa"] | null;
+                /** @description `ativo` (default), `inativo` or `todos`. */
+                status?: components["schemas"]["StatusFiltro"];
+                /** @description Only this broker's people. */
+                corretor_id?: number | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PessoaListResults"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_pessoa_admin_pessoas_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PessoaCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PessoaDetail"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The CPF is already registered to another person, named by id in `details` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid input, an invalid CPF, or an unknown responsible broker */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_pessoa_admin_pessoas__pessoa_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pessoa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PessoaDetail"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_pessoa_admin_pessoas__pessoa_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pessoa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PessoaUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PessoaDetail"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The CPF is already registered to another person, named by id in `details` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid input, an invalid CPF, or an unknown responsible broker */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    deactivate_admin_pessoas__pessoa_id__desativar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pessoa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PessoaDetail"];
+                };
+            };
+            /** @description The person's status does not allow this action */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reactivate_admin_pessoas__pessoa_id__reativar_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pessoa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PessoaDetail"];
+                };
+            };
+            /** @description The person's status does not allow this action */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Staff privileges required */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Resource not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying (the exceeded limit's window length). */
+                    "Retry-After"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_anotacao_admin_pessoas__pessoa_id__anotacoes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pessoa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnotacaoCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnotacaoRead"];
                 };
             };
             /** @description Missing or invalid credentials */

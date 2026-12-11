@@ -11,6 +11,7 @@ const SECTIONS = [
   { label: "Leads", href: "/admin/leads", exact: [], under: ["/admin/leads"] },
   { label: "Visitas", href: "/admin/visitas", exact: [], under: ["/admin/visitas"] },
   { label: "Corretores", href: "/admin/corretores", exact: [], under: ["/admin/corretores"] },
+  { label: "Pessoas", href: "/admin/pessoas", exact: [], under: ["/admin/pessoas"] },
 ];
 
 function isSectionActive(
@@ -57,7 +58,7 @@ export default function AdminLayout({
           Painel administrativo
         </h1>
       </div>
-      <nav aria-label="Seções do painel" className="border-border-default flex gap-4 border-b">
+      <nav aria-label="Seções do painel" className="border-border-default flex flex-wrap gap-x-4 border-b">
         {SECTIONS.map((section) => {
           const { label, href } = section;
           const active = isSectionActive(pathname, section);
